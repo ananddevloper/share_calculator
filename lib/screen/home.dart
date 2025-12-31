@@ -8,6 +8,7 @@ class Homepage extends StatefulWidget {
 }
 
 class _HomepageState extends State<Homepage> {
+  
   var nameController1 = TextEditingController();
   var buyController1 = TextEditingController();
   var qtyController1 = TextEditingController();
@@ -291,58 +292,53 @@ class _HomepageState extends State<Homepage> {
       child: Padding(
         padding: const EdgeInsets.all(8.0),
         child: Column(
-          spacing: 10,
           children: [
-            Column(
+            TextField(
+              controller: nameController,
+              decoration: InputDecoration(
+                labelText: "Share Name",
+                border: const OutlineInputBorder(),
+              ),
+            ),
+            SizedBox(height: 10),
+            Row(
+              spacing: 10,
               children: [
-                TextField(
-                  controller: nameController,
-                  decoration: InputDecoration(
-                    labelText: "Share Name",
-                    border: const OutlineInputBorder(),
+                Expanded(
+                  child: TextField(
+                    controller: buyController,
+                    keyboardType: TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
+                    decoration: InputDecoration(
+                      labelText: "Buy price",
+                      border: OutlineInputBorder(),
+                    ),
                   ),
                 ),
-                SizedBox(height: 10),
-                Row(
-                  spacing: 10,
-                  children: [
-                    Expanded(
-                      child: TextField(
-                        controller: buyController,
-                        keyboardType: TextInputType.numberWithOptions(
-                          decimal: true,
-                        ),
-                        decoration: InputDecoration(
-                          labelText: "Buy price",
-                          border: OutlineInputBorder(),
-                        ),
-                      ),
+                Expanded(
+                  child: TextField(
+                    controller: qtyController,
+                    keyboardType: TextInputType.numberWithOptions(
+                      decimal: true,
                     ),
-                    Expanded(
-                      child: TextField(
-                        controller: qtyController,
-                        keyboardType: TextInputType.numberWithOptions(
-                          decimal: true,
-                        ),
-                        decoration: InputDecoration(
-                          labelText: "Qty",
-                          border: OutlineInputBorder(),
-                        ),
-                      ),
+                    decoration: InputDecoration(
+                      labelText: "Qty",
+                      border: OutlineInputBorder(),
                     ),
-                    Expanded(
-                      child: TextField(
-                        controller: mktprController,
-                        keyboardType: TextInputType.numberWithOptions(
-                          decimal: true,
-                        ),
-                        decoration: InputDecoration(
-                          labelText: 'Mkt price',
-                          border: OutlineInputBorder(),
-                        ),
-                      ),
+                  ),
+                ),
+                Expanded(
+                  child: TextField(
+                    controller: mktprController,
+                    keyboardType: TextInputType.numberWithOptions(
+                      decimal: true,
                     ),
-                  ],
+                    decoration: InputDecoration(
+                      labelText: 'Mkt price',
+                      border: OutlineInputBorder(),
+                    ),
+                  ),
                 ),
               ],
             ),
